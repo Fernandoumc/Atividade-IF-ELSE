@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios IF/ELSE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .erro {
+      color: red;
+      margin-top: 5px;
+      font-size: 0.9em;
+    }
+
+    .resultado {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    hr {
+      margin: 30px 0;
+      border: none;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>1. Verificação de Aposentadoria</h2>
+    <input type="number" id="idade" placeholder="Digite sua idade">
+    <input type="number" id="contribuicao" placeholder="Anos de contribuição">
+    <button onclick="verificarAposentadoria()">Verificar</button>
+    <div id="resultadoAposentadoria" class="resultado"></div>
+
+    <hr>
+
+    <h2>2. Login</h2>
+    <input type="text" id="usuario" placeholder="Usuário (Nome)">
+    <input type="password" id="senha" placeholder="Senha (Sobrenome123)">
+    <button onclick="verificarLogin()">Entrar</button>
+    <div id="erroLogin" class="erro"></div>
+
+    <hr>
+
+    <h2>3. Calculadora de IMC</h2>
+    <input type="number" id="altura" step="0.01" placeholder="Altura (m)">
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <button onclick="calcularIMC()">Calcular IMC</button>
+    <div id="resultadoIMC" class="resultado"></div>
+  </div>
+
+  <script>
+    // Aposentadoria
+    function verificarAposentadoria() {
+      let idade = Number(document.getElementById('idade').value);
+      let contribuicao = Number(document.getElementById('contribuicao').value);
+      let resultado = document.getElementById('resultadoAposentadoria');
+
+      if (idade >= 65 || contribuicao >= 30) {
+        resultado.innerHTML = "✅ Você pode se aposentar.";
+      } else {
+        resultado.innerHTML = "❌ Você ainda não pode se aposentar.";
+      }
+    }
+
+    // Login
+    function verificarLogin() {
+      let usuario = document.getElementById('usuario').value;
+      let senha = document.getElementById('senha').value;
+      let erroDiv = document.getElementById('erroLogin');
+
+      let usuarioCorreto = "João";
+      let senhaCorreta = "Silva123";
+
+      if (usuario === usuarioCorreto && senha === senhaCorreta) {
+        window.location.href = "https://www.google.com"; // Altere se quiser
+      } else {
+        erroDiv.innerHTML = "Erro: Usuário ou senha incorretos!";
+      }
+    }
+
+    // IMC
+    function calcularIMC() {
+      let altura = parseFloat(document.getElementById('altura').value);
+      let peso = parseFloat(document.getElementById('peso').value);
+      let resultado = document.getElementById('resultadoIMC');
+
+      if (altura <= 0 || peso <= 0) {
+        resultado.innerHTML = "❗ Digite valores válidos.";
+        return;
+      }
+
+      let imc = peso / (altura * altura);
+      let classificacao = "";
+
+      if (imc < 18.5) {
+        classificacao = "Abaixo do peso";
+      } else if (imc < 25) {
+        classificacao = "Peso normal";
+      } else if (imc < 30) {
+        classificacao = "Sobrepeso";
+      } else if (imc < 35) {
+        classificacao = "Obesidade grau I";
+      } else if (imc < 40) {
+        classificacao = "Obesidade grau II";
+      } else {
+        classificacao = "Obesidade grau III (mórbida)";
+      }
+
+      resultado.innerHTML = `Seu IMC é ${imc.toFixed(2)} - ${classificacao}`;
+    }
+  </script>
+
+</body>
+</html>
